@@ -1,35 +1,22 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Copy, Check, Download, Printer, QrCode } from 'lucide-react';
 
-const PUBLIC_SHARED_URL =
-  'https://ais-pre-j344lqj3mvrqkoomupb7gc-531456342089.europe-west2.run.app';
+const PUBLIC_SHARED_URL = 'https://openboardreview.netlify.app';
 
 export function TeacherQrCard() {
-  const [urlSource, setUrlSource] = useState<'public' | 'current'>('public');
   const [svgMarkup, setSvgMarkup] = useState<string>('');
   const [copied, setCopied] = useState(false);
-
-  const currentBrowserUrl = useMemo(() => {
-    if (typeof window === 'undefined') return PUBLIC_SHARED_URL;
-    const clean = `${window.location.origin}${window.location.pathname}`.replace(/\/$/, '');
-    return clean || PUBLIC_SHARED_URL;
-  }, []);
-
-  const isLocalHost =
-    currentBrowserUrl.includes('localhost') || currentBrowserUrl.includes('127.0.0.1');
-
-  const activeUrl =
-    urlSource === 'current' && !isLocalHost ? currentBrowserUrl : PUBLIC_SHARED_URL;
+  const activeUrl = PUBLIC_SHARED_URL;
 
   useEffect(() => {
     let cancelled = false;
     QRCode.toString(activeUrl, {
       type: 'svg',
-      margin: 2,
-      width: 240,
+      margin: 4,
+      width: 260,
       color: {
-        dark: '#1C1917',
+        dark: '#000000',
         light: '#FFFFFF',
       },
       errorCorrectionLevel: 'M',
@@ -62,7 +49,7 @@ export function TeacherQrCard() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'qr-code-dossier-openboard.svg';
+    link.download = 'qr-code-openboardreview.svg';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -99,34 +86,6 @@ export function TeacherQrCard() {
               code vectoriel afin de le coller directement sur une page de votre cours OpenBoard ou
               sur un support distribué aux collègues.
             </p>
-
-            {/* Target URL Switcher (only if current URL differs and isn't localhost) */}
-            {!isLocalHost && currentBrowserUrl !== PUBLIC_SHARED_URL && (
-              <div className="mt-5 inline-flex border border-stone-300 bg-[#FBF9F5] p-1">
-                <button
-                  type="button"
-                  onClick={() => setUrlSource('public')}
-                  className={`px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    urlSource === 'public'
-                      ? 'bg-[#1E3A8A] text-white'
-                      : 'text-stone-700 hover:text-[#1C1917]'
-                  }`}
-                >
-                  Lien public partagé
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setUrlSource('current')}
-                  className={`px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    urlSource === 'current'
-                      ? 'bg-[#1E3A8A] text-white'
-                      : 'text-stone-700 hover:text-[#1C1917]'
-                  }`}
-                >
-                  URL de cette fenêtre
-                </button>
-              </div>
-            )}
 
             {/* Read-only URL display + Action Buttons */}
             <div className="mt-6 border border-stone-300 bg-[#FBF9F5] p-3">
