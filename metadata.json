@@ -1,0 +1,6 @@
+{
+  "name": "Revue Édutech — OpenBoard, l'atelier libre du tableau numérique",
+  "description": "Article éditorial style magazine technologique dédié à OpenBoard (openboard.ch), logiciel libre et gratuit de tableau blanc interactif, avec 3 visuels IA immersifs, banc d'essai TNI interactif et QR code classe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
