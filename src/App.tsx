@@ -102,7 +102,14 @@ export default function App() {
               OpenBoard, ou comment un tableau libre a déverrouillé la salle de classe
             </h1>
 
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-stone-700 sm:text-xl">
+            <p className="mt-4 text-sm text-stone-600">
+              Par <span className="font-medium text-[#1C1917]">Reda Khorsi</span> et{' '}
+              <span className="font-medium text-[#1C1917]">Liam Skiker</span>
+              <span aria-hidden="true" className="mx-2 text-stone-400">·</span>
+              <span>Journalistes — étudiants</span>
+            </p>
+
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-stone-700 sm:text-xl">
               Né dans les auditoires universitaires suisses puis forgé par les écoles publiques de
               Genève, ce logiciel gratuit téléchargeable sur{' '}
               <a
